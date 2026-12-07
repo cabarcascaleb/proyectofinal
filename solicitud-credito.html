@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario interactivo HTML5 para registro de clientes, captura de datos fiscales y solicitudes de crédito corporativo en Grupo Aduanero &amp; Logístico Panamericano, C.A.">
+  <meta name="keywords" content="formulario HTML5, solicitud de crédito, registro de clientes, validación HTML5, base de datos SQL, UNIPAP">
+  <meta name="author" content="Estudiante UNIPAP - Laboratorio de Diseño Web">
+  <title>Clientes y Solicitud de Crédito | Grupo Aduanero &amp; Logístico Panamericano, C.A.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <!-- Marquesina Visual CSS3 -->
+  <div class="marquee-bar" role="region" aria-label="Avisos de crédito y registro de clientes">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        <span class="marquee-badge">Crédito Corporativo</span>
+        Líneas de crédito de 15 a 60 días para importadores y exportadores recurrentes.
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-badge">Validación HTML5</span>
+        Verificación en tiempo real de RIF, correo corporativo y montos solicitados.
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-badge">Base de Datos</span>
+        Consolidación local persistente con exportación a script SQL relacional, JSON y CSV.
+      </span>
+    </div>
+  </div>
+
+  <!-- Encabezado y Navegación Principal -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">GP</div>
+        <div class="brand-text">
+          <strong>Grupo Panamericano, C.A.</strong>
+          <span>Agencia Aduanal &amp; Logística Portuaria</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal del sitio">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios y Procesos</a></li>
+          <li><a href="enlaces-frames.html">Portales y Frames</a></li>
+          <li><a href="solicitud-credito.html" class="active">Clientes y Crédito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Anclas Internas -->
+  <nav class="anchor-nav" aria-label="Navegación interna del módulo de clientes y crédito">
+    <div class="anchor-nav-inner">
+      <span class="anchor-nav-label">Ir a sección:</span>
+      <a href="#formulario-credito">Formulario de Solicitud</a>
+      <a href="#base-datos">Base de Datos Registrada</a>
+      <a href="#modelo-sql">Consolidación SQL</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Sección 1: Formulario Interactivo HTML5 -->
+    <section id="formulario-credito" class="section-block">
+      <div class="section-header">
+        <h2>Registro de Clientes y Solicitud de Crédito</h2>
+        <p>
+          Complete el formulario interactivo con validación HTML5 para registrar clientes corporativos,
+          evaluar líneas de crédito aduanero y almacenar los datos en el sistema.
+        </p>
+      </div>
+
+      <!-- Barra de progreso de validación -->
+      <div class="form-progress-bar" aria-live="polite">
+        <div class="form-progress-header">
+          <span>Progreso de campos obligatorios validados</span>
+          <span id="progress-text">0% completado</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Mensaje general de envío -->
+      <div id="form-feedback" class="form-feedback" role="alert"></div>
+
+      <form id="credit-form" class="corporate-form" novalidate>
+
+        <!-- Fieldset 1: Datos de Identificación del Cliente -->
+        <fieldset class="form-fieldset">
+          <legend>1. Datos de Identificación del Cliente</legend>
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label>Tipo de Gestión <span class="required-mark">*</span></label>
+              <div class="choice-group" role="radiogroup" aria-label="Tipo de gestión">
+                <label class="choice-item">
+                  <input type="radio" name="tipo_gestion" value="Nuevo Cliente" checked required>
+                  Registro de Cliente Nuevo
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="tipo_gestion" value="Solicitud de Crédito" required>
+                  Solicitud de Línea de Crédito
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="tipo_gestion" value="Renovación" required>
+                  Ampliación / Renovación
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tipo_persona">Tipo de Contribuyente <span class="required-mark">*</span></label>
+              <select id="tipo_persona" name="tipo_persona" class="form-control" required>
+                <option value="">-- Seleccione una opción --</option>
+                <option value="Jurídica">Persona Jurídica (Empresa / C.A. / S.A.)</option>
+                <option value="Natural">Persona Natural / Firma Personal</option>
+                <option value="Pública">Organismo Público / Ente Mixto</option>
+              </select>
+              <span class="validation-msg" id="msg-tipo_persona"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="rif">RIF o Cédula de Identidad <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="rif"
+                name="rif"
+                class="form-control"
+                placeholder="Ej: J-40589210-4 o V-18452390"
+                pattern="^[JVGECPjvgecp]-\d{7,9}(-\d)?$"
+                title="Formato válido: J-12345678-9 o V-12345678"
+                maxlength="14"
+                required
+              >
+              <span class="help-text">Formato: letra (J, V, G, E, C, P), guion y dígitos.</span>
+              <span class="validation-msg" id="msg-rif"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="razon_social">Razón Social o Nombre Completo <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="razon_social"
+                name="razon_social"
+                class="form-control"
+                placeholder="Ej: Importadora Caribeña, C.A."
+                minlength="3"
+                maxlength="120"
+                required
+              >
+              <span class="validation-msg" id="msg-razon_social"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="representante">Representante Legal / Contacto <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="representante"
+                name="representante"
+                class="form-control"
+                placeholder="Nombre y apellido del representante"
+                minlength="3"
+                maxlength="80"
+                required
+              >
+              <span class="validation-msg" id="msg-representante"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="correo">Correo Electrónico Corporativo <span class="required-mark">*</span></label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                class="form-control"
+                placeholder="finanzas@empresa.com"
+                required
+              >
+              <span class="validation-msg" id="msg-correo"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono de Contacto <span class="required-mark">*</span></label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                class="form-control"
+                placeholder="+58 412 5551234"
+                pattern="^\+?[0-9\s\-]{10,16}$"
+                title="Ingrese entre 10 y 16 dígitos numéricos"
+                required
+              >
+              <span class="validation-msg" id="msg-telefono"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="sitio_web">Sitio Web Corporativo (Opcional)</label>
+              <input
+                type="url"
+                id="sitio_web"
+                name="sitio_web"
+                class="form-control"
+                placeholder="https://www.empresa.com"
+              >
+              <span class="validation-msg" id="msg-sitio_web"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="direccion">Dirección Fiscal <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="direccion"
+                name="direccion"
+                class="form-control"
+                placeholder="Av. Principal, Edificio Centro Portuario, Puerto Cabello, Edo. Carabobo"
+                minlength="10"
+                maxlength="200"
+                required
+              >
+              <span class="validation-msg" id="msg-direccion"></span>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <!-- Fieldset 2: Parámetros Operativos y Solicitud de Crédito -->
+        <fieldset class="form-fieldset">
+          <legend>2. Parámetros Aduaneros y Condiciones de Crédito</legend>
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="servicio">Servicio Principal Requerido <span class="required-mark">*</span></label>
+              <select id="servicio" name="servicio" class="form-control" required>
+                <option value="">-- Seleccione el servicio --</option>
+                <optgroup label="Agenciamiento Aduanal">
+                  <option value="Importación Definitiva">Nacionalización / Importación Definitiva</option>
+                  <option value="Exportación">Gestión de Exportación</option>
+                  <option value="Tránsito Aduanero">Tránsito Aduanero y Regímenes Especiales</option>
+                </optgroup>
+                <optgroup label="Logística y Transporte">
+                  <option value="Transporte Terrestre">Transporte Terrestre Contenedorizado</option>
+                  <option value="Almacenaje Fiscal">Almacenaje en Depósito Temporal</option>
+                  <option value="Carga Consolidada">Consolidación y Desconsolidación (LCL)</option>
+                </optgroup>
+              </select>
+              <span class="validation-msg" id="msg-servicio"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="aduana">Aduana / Puerto de Operación <span class="required-mark">*</span></label>
+              <select id="aduana" name="aduana" class="form-control" required>
+                <option value="">-- Seleccione aduana --</option>
+                <option value="Puerto Cabello">Aduana Principal de Puerto Cabello</option>
+                <option value="La Guaira">Aduana Principal de La Guaira</option>
+                <option value="Guanta">Aduana Principal de Guanta</option>
+                <option value="Maracaibo">Aduana Principal de Maracaibo</option>
+                <option value="Aérea Maiquetía">Aduana Aérea de Maiquetía</option>
+              </select>
+              <span class="validation-msg" id="msg-aduana"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="monto_credito">Monto de Crédito Solicitado (USD) <span class="required-mark">*</span></label>
+              <input
+                type="number"
+                id="monto_credito"
+                name="monto_credito"
+                class="form-control"
+                placeholder="Ej: 15000"
+                min="500"
+                max="250000"
+                step="100"
+                required
+              >
+              <span class="help-text">Rango permitido: $500 a $250,000 USD.</span>
+              <span class="validation-msg" id="msg-monto_credito"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="plazo_dias">Plazo de Crédito Solicitado <span class="required-mark">*</span></label>
+              <select id="plazo_dias" name="plazo_dias" class="form-control" required>
+                <option value="">-- Seleccione plazo --</option>
+                <option value="0">Contado / Prepago Operativo</option>
+                <option value="15">15 días continuos</option>
+                <option value="30">30 días continuos</option>
+                <option value="45">45 días continuos</option>
+                <option value="60">60 días continuos (Corporativo VIP)</option>
+              </select>
+              <span class="validation-msg" id="msg-plazo_dias"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="moneda">Moneda de Facturación <span class="required-mark">*</span></label>
+              <select id="moneda" name="moneda" class="form-control" required>
+                <option value="">-- Seleccione moneda --</option>
+                <option value="USD">USD — Dólar Estadounidense</option>
+                <option value="VES">VES — Bolívar Digital (Tasa BCV)</option>
+                <option value="Mixta">Mixta (USD / VES)</option>
+              </select>
+              <span class="validation-msg" id="msg-moneda"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha_embarque">Fecha Estimada de Primer Embarque <span class="required-mark">*</span></label>
+              <input
+                type="date"
+                id="fecha_embarque"
+                name="fecha_embarque"
+                class="form-control"
+                required
+              >
+              <span class="validation-msg" id="msg-fecha_embarque"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="banco">Banco Principal de Referencia <span class="required-mark">*</span></label>
+              <select id="banco" name="banco" class="form-control" required>
+                <option value="">-- Seleccione entidad bancaria --</option>
+                <option value="Banco de Venezuela">Banco de Venezuela</option>
+                <option value="Banesco">Banesco Banco Universal</option>
+                <option value="Mercantil">Banco Mercantil</option>
+                <option value="BBVA Provincial">BBVA Provincial</option>
+                <option value="Bancamiga">Bancamiga Banco Universal</option>
+                <option value="Otro">Otra Entidad Financiera</option>
+              </select>
+              <span class="validation-msg" id="msg-banco"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="cuenta_ref">Código / Últimos Dígitos de Cuenta</label>
+              <input
+                type="text"
+                id="cuenta_ref"
+                name="cuenta_ref"
+                class="form-control"
+                placeholder="Ej: 01349988"
+                pattern="^[0-9]{4,20}$"
+                title="Solo dígitos numéricos (entre 4 y 20 caracteres)"
+                maxlength="20"
+              >
+              <span class="validation-msg" id="msg-cuenta_ref"></span>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <!-- Fieldset 3: Garantías, Observaciones y Declaración -->
+        <fieldset class="form-fieldset">
+          <legend>3. Respaldo Documental y Declaración Jurada</legend>
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label>Documentos de Respaldo Disponibles</label>
+              <div class="choice-group">
+                <label class="choice-item">
+                  <input type="checkbox" name="documentos" value="RIF Vigente" checked>
+                  RIF Actualizado
+                </label>
+                <label class="choice-item">
+                  <input type="checkbox" name="documentos" value="Registro Mercantil">
+                  Registro Mercantil
+                </label>
+                <label class="choice-item">
+                  <input type="checkbox" name="documentos" value="Estados Financieros">
+                  Estados Financieros
+                </label>
+                <label class="choice-item">
+                  <input type="checkbox" name="documentos" value="Fianza Bancaria">
+                  Pagaré / Fianza Bancaria
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="observaciones">Observaciones y Referencias Comerciales</label>
+              <textarea
+                id="observaciones"
+                name="observaciones"
+                class="form-control"
+                rows="3"
+                maxlength="400"
+                placeholder="Indique referencias comerciales, volumen mensual de contenedores o requerimientos especiales..."
+              ></textarea>
+              <span class="help-text" id="obs-counter">0 / 400 caracteres</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="choice-item">
+                <input type="checkbox" id="acepta_terminos" name="acepta_terminos" required>
+                <span>
+                  Declaro bajo fe de juramento que los datos suministrados son verídicos y autorizo
+                  su almacenamiento en la base de datos corporativa de crédito. <span class="required-mark">*</span>
+                </span>
+              </label>
+              <span class="validation-msg" id="msg-acepta_terminos"></span>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Registrar en Base de Datos</button>
+          <button type="button" id="btn-fill-demo" class="btn btn-outline">Cargar Ejemplo Válido</button>
+          <button type="reset" class="btn btn-outline">Limpiar Formulario</button>
+        </div>
+
+      </form>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Sección 2: Base de Datos Local de Clientes y Solicitudes -->
+    <section id="base-datos" class="section-block">
+      <div class="section-header">
+        <h2>Base de Datos de Clientes y Solicitudes de Crédito</h2>
+        <p>
+          Consolidación en tiempo real de los registros capturados, con filtros de consulta,
+          actualización de estado crediticio y exportación de datos.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Total de Registros</span>
+          <strong id="kpi-total">0</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color: var(--color-acento);">
+          <span>Monto Total Solicitado</span>
+          <strong id="kpi-monto">$0</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color: #16a34a;">
+          <span>Solicitudes Aprobadas</span>
+          <strong id="kpi-aprobadas">0</strong>
+        </div>
+      </div>
+
+      <div class="db-toolbar">
+        <div class="db-filters">
+          <input
+            type="search"
+            id="db-search"
+            class="form-control"
+            placeholder="Buscar por folio, RIF o razón social..."
+            aria-label="Buscar registros en la base de datos"
+          >
+          <select id="db-filter-status" class="form-control" aria-label="Filtrar por estado">
+            <option value="Todos">Todos los estados</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En Revisión">En Revisión</option>
+            <option value="Aprobada">Aprobada</option>
+          </select>
+        </div>
+        <div class="db-actions">
+          <button type="button" id="btn-seed-db" class="btn btn-outline btn-sm">Cargar Muestra</button>
+          <button type="button" id="btn-export-sql" class="btn btn-primary btn-sm">Exportar .SQL</button>
+          <button type="button" id="btn-export-csv" class="btn btn-success btn-sm">Exportar .CSV</button>
+          <button type="button" id="btn-export-json" class="btn btn-outline btn-sm">Exportar .JSON</button>
+          <button type="button" id="btn-clear-db" class="btn btn-danger btn-sm">Vaciar BD</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table" id="db-table">
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>RIF / Cédula</th>
+              <th>Razón Social / Cliente</th>
+              <th>Gestión</th>
+              <th>Servicio y Aduana</th>
+              <th>Monto (USD)</th>
+              <th>Plazo</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="db-tbody">
+            <!-- Filas generadas dinámicamente por app-credito.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Sección 3: Consolidación de Sistemas de Bases de Datos (SQL) -->
+    <section id="modelo-sql" class="section-block">
+      <div class="section-header">
+        <h2>Consolidación de Base de Datos Relacional (SQL)</h2>
+        <p>
+          Estructura relacional normalizada (`clientes` y `solicitudes_credito`) alineada con las
+          restricciones y tipos de datos del formulario HTML5.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Script DDL (Esquema) y DML (Inserciones en Vivo)</h3>
+        <p>
+          Cada registro ingresado en el formulario genera automáticamente su sentencia
+          <code>INSERT INTO</code> lista para ejecutarse en MySQL, PostgreSQL o SQLite. También puede
+          abrir o descargar el archivo consolidado del proyecto:
+          <a href="base_datos_panamericano.sql" download class="external-link">base_datos_panamericano.sql</a>.
+        </p>
+        <pre class="sql-preview" id="sql-preview"></pre>
+      </div>
+
+      <a href="#top" class="back-to-top">↑ Volver al inicio de la página</a>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Semántico -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Grupo Aduanero &amp; Logístico Panamericano, C.A.</h4>
+        <p>
+          Sede Operativa: Zona Portuaria, Puerto Cabello, Estado Carabobo, Venezuela.<br>
+          RIF: J-40589210-4 • Agente de Aduanas Autorizado.
+        </p>
+      </div>
+      <div>
+        <h4>Mapa del Sitio (Local)</h4>
+        <ul>
+          <li><a href="index.html">Inicio Corporativo</a></li>
+          <li><a href="servicios.html">Servicios y Tarifario</a></li>
+          <li><a href="enlaces-frames.html">Portales Fiscales y Frames</a></li>
+          <li><a href="solicitud-credito.html">Clientes y Solicitud de Crédito</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Organismos Oficiales</h4>
+        <ul>
+          <li><a href="https://declaraciones.seniat.gob.ve/" target="_blank" rel="noopener noreferrer">Portal SENIAT</a></li>
+          <li><a href="https://www.bolipuertos.gob.ve/" target="_blank" rel="noopener noreferrer">Bolipuertos</a></li>
+          <li><a href="https://www.inea.gob.ve/" target="_blank" rel="noopener noreferrer">INEA Venezuela</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Grupo Aduanero &amp; Logístico Panamericano, C.A. Todos los derechos reservados.</span>
+      <span>Entrega Sumativa Final HTML5, CSS3 &amp; Bases de Datos — UNIPAP</span>
+    </div>
+  </footer>
+
+  <script src="app-credito.js"></script>
+</body>
+</html>

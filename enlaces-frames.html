@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arquitectura de navegación, enlaces a portales institucionales de control fiscal y aduanero, e integración de frames HTML5 (iframe).">
+  <meta name="keywords" content="enlaces aduaneros, SENIAT, Bolipuertos, INEA, BCV, iframe HTML5, Puerto Cabello">
+  <meta name="author" content="Estudiante UNIPAP - Laboratorio de Diseño Web">
+  <title>Portales y Frames | Grupo Aduanero &amp; Logístico Panamericano, C.A.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <!-- Marquesina Visual CSS3 -->
+  <div class="marquee-bar" role="region" aria-label="Avisos de portales oficiales">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        <span class="marquee-badge">Control Fiscal</span>
+        Acceso verificado a portales oficiales: SENIAT, Bolipuertos, INEA, BCV y OMA.
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-badge">HTML5 Frames</span>
+        Visor corporativo integrado mediante etiqueta semántica &lt;iframe&gt; con enlaces dirigidos.
+      </span>
+    </div>
+  </div>
+
+  <!-- Encabezado y Navegación Principal -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">GP</div>
+        <div class="brand-text">
+          <strong>Grupo Panamericano, C.A.</strong>
+          <span>Agencia Aduanal &amp; Logística Portuaria</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal del sitio">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios y Procesos</a></li>
+          <li><a href="enlaces-frames.html" class="active">Portales y Frames</a></li>
+          <li><a href="solicitud-credito.html">Clientes y Crédito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Anclas Internas -->
+  <nav class="anchor-nav" aria-label="Navegación interna del taller de enlaces">
+    <div class="anchor-nav-inner">
+      <span class="anchor-nav-label">Secciones:</span>
+      <a href="#enlaces-locales">Enlaces Locales</a>
+      <a href="#portales-fiscales">Portales Fiscales y Aduaneros</a>
+      <a href="#integracion-frames">Visor Corporativo (Frame)</a>
+      <a href="#ubicacion-frame">Mapa Portuario (Frame)</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Sección 1: Arquitectura de Enlaces Locales -->
+    <section id="enlaces-locales" class="section-block">
+      <div class="section-header">
+        <h2>Arquitectura de Navegación Local</h2>
+        <p>Rutas relativas entre archivos HTML del sitio y anclas específicas.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Rutas a Archivos Locales</h3>
+          <ul class="styled-list">
+            <li><a href="index.html">Página Principal Corporativa (<code>index.html</code>)</a></li>
+            <li><a href="servicios.html">Portafolio de Servicios y Procesos (<code>servicios.html</code>)</a></li>
+            <li><a href="enlaces-frames.html">Centro de Portales y Frames (<code>enlaces-frames.html</code>)</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Enlaces Directos a Secciones (Anclas)</h3>
+          <ul class="styled-list">
+            <li><a href="index.html#quienes-somos">Identidad, Misión y Visión (<code>index.html#quienes-somos</code>)</a></li>
+            <li><a href="index.html#proceso-aduanero">Flujo de Nacionalización (<code>index.html#proceso-aduanero</code>)</a></li>
+            <li><a href="servicios.html#requisitos">Requisitos Documentales (<code>servicios.html#requisitos</code>)</a></li>
+            <li><a href="servicios.html#tiempos">Matriz de Tiempos (<code>servicios.html#tiempos</code>)</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Sección 2: Portales Institucionales de Control Fiscal y Aduanero -->
+    <section id="portales-fiscales" class="section-block">
+      <div class="section-header">
+        <h2>Portales Institucionales de Control Fiscal y Aduanero</h2>
+        <p>Enlaces externos seguros (<code>target="_blank" rel="noopener noreferrer"</code>) hacia organismos oficiales.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Organismo</th>
+              <th>Competencia Fiscal / Aduanera</th>
+              <th>Enlace Oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SENIAT</strong></td>
+              <td>Servicio Nacional Integrado de Administración Aduanera y Tributaria (SIDUNEA / Declaraciones).</td>
+              <td>
+                <a href="https://declaraciones.seniat.gob.ve/" class="external-link" target="_blank" rel="noopener noreferrer">
+                  Acceder al Portal SENIAT
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Bolipuertos, S.A.</strong></td>
+              <td>Administración de terminales portuarios nacionales y operaciones de carga en Puerto Cabello.</td>
+              <td>
+                <a href="https://www.bolipuertos.gob.ve/" class="external-link" target="_blank" rel="noopener noreferrer">
+                  Acceder a Bolipuertos
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>INEA</strong></td>
+              <td>Instituto Nacional de los Espacios Acuáticos — Regulación marítima y documentación naviera.</td>
+              <td>
+                <a href="https://www.inea.gob.ve/" class="external-link" target="_blank" rel="noopener noreferrer">
+                  Acceder al INEA
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>BCV</strong></td>
+              <td>Banco Central de Venezuela — Referencia oficial de tipos de cambio para valoración aduanera.</td>
+              <td>
+                <a href="https://www.bcv.org.ve/" class="external-link" target="_blank" rel="noopener noreferrer">
+                  Acceder al BCV
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>OMA / WCO</strong></td>
+              <td>Organización Mundial de Aduanas — Nomenclatura del Sistema Armonizado y facilitación comercial.</td>
+              <td>
+                <a href="https://www.wcoomd.org/" class="external-link" target="_blank" rel="noopener noreferrer">
+                  Acceder a la OMA
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Sección 3: Integración de Frames (<iframe> con atributo target) -->
+    <section id="integracion-frames" class="section-block">
+      <div class="section-header">
+        <h2>Visor Corporativo Integrado mediante Frame (<code>&lt;iframe&gt;</code>)</h2>
+        <p>
+          Seleccione un módulo para cargarlo dinámicamente dentro del marco integrado utilizando
+          enlaces dirigidos (<code>target="visor-corporativo"</code>).
+        </p>
+      </div>
+
+      <div class="frame-controls" role="group" aria-label="Controles del visor integrado">
+        <a href="servicios.html#portafolio" target="visor-corporativo" class="frame-btn">Cargar Portafolio de Servicios</a>
+        <a href="servicios.html#requisitos" target="visor-corporativo" class="frame-btn">Cargar Requisitos Documentales</a>
+        <a href="index.html#proceso-aduanero" target="visor-corporativo" class="frame-btn">Cargar Flujo Aduanero</a>
+      </div>
+
+      <div class="iframe-container">
+        <iframe
+          name="visor-corporativo"
+          src="servicios.html#portafolio"
+          title="Visor integrado de módulos corporativos de Grupo Panamericano"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Sección 4: Frame Geográfico de Puerto Cabello -->
+    <section id="ubicacion-frame" class="section-block">
+      <div class="section-header">
+        <h2>Ubicación Portuaria — Puerto Cabello (Frame Geográfico)</h2>
+        <p>Integración de mapa interactivo de la zona portuaria mediante <code>&lt;iframe&gt;</code>.</p>
+      </div>
+
+      <div class="iframe-container">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-68.045%2C10.455%2C-67.985%2C10.490&amp;layer=mapnik"
+          title="Mapa de la Zona Portuaria de Puerto Cabello, Estado Carabobo"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <a href="#top" class="back-to-top">↑ Volver al inicio de la página</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Grupo Aduanero &amp; Logístico Panamericano, C.A.</h4>
+        <p>
+          Sede Operativa: Zona Portuaria, Puerto Cabello, Estado Carabobo, Venezuela.<br>
+          RIF: J-40589210-4 • Agente de Aduanas Autorizado.
+        </p>
+      </div>
+      <div>
+        <h4>Mapa del Sitio (Local)</h4>
+        <ul>
+          <li><a href="index.html">Inicio Corporativo</a></li>
+          <li><a href="servicios.html">Servicios y Tarifario</a></li>
+          <li><a href="enlaces-frames.html">Portales Fiscales y Frames</a></li>
+          <li><a href="solicitud-credito.html">Clientes y Solicitud de Crédito</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Organismos Oficiales</h4>
+        <ul>
+          <li><a href="https://declaraciones.seniat.gob.ve/" target="_blank" rel="noopener noreferrer">Portal SENIAT</a></li>
+          <li><a href="https://www.bolipuertos.gob.ve/" target="_blank" rel="noopener noreferrer">Bolipuertos</a></li>
+          <li><a href="https://www.inea.gob.ve/" target="_blank" rel="noopener noreferrer">INEA Venezuela</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Grupo Aduanero &amp; Logístico Panamericano, C.A.</span>
+      <span>Proyecto Académico HTML5 &amp; CSS3 — UNIPAP (3er Corte)</span>
+    </div>
+  </footer>
+
+</body>
+</html>
